@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>食材选菜</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">家里有什么，就做什么</p>
+      <h1>食材选菜</h1>
+      <p class="lede">写下现有食材，选出中国菜或西餐。能做的菜会从简单排到复杂，点开就能看做法。</p>
+    </header>
+
+    <form id="planner" class="planner">
+      <label for="ingredients">现有食材</label>
+      <textarea id="ingredients" rows="3" placeholder="例如：鸡蛋、番茄、土豆。用逗号、顿号或空格分开。"></textarea>
+      <div class="cuisine" role="group" aria-label="菜系">
+        <button type="button" data-cuisine="all" class="is-active" aria-pressed="true">全部</button>
+        <button type="button" data-cuisine="chinese" aria-pressed="false">中国菜</button>
+        <button type="button" data-cuisine="western" aria-pressed="false">西餐</button>
+      </div>
+      <button type="submit" class="primary">看看能做什么</button>
+    </form>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <footer class="foot">
+      <p>盐、油、生抽这类常备调料不用写。菜谱供家庭烹饪参考。</p>
+    </footer>
+  </div>
+  <script src="js/recipes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
