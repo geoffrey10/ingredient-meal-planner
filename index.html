@@ -3,35 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>食材选菜</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>今日配餐 · 食材选菜</title>
+  <link rel="stylesheet" href="css/today.css">
 </head>
 <body>
-  <div class="page">
-    <header class="hero">
-      <p class="eyebrow">家里有什么，就做什么</p>
-      <h1>食材选菜</h1>
-      <p class="lede">写下现有食材，选出中国菜或西餐。能做的菜会从简单排到复杂，点开就能看做法。</p>
-    </header>
-
-    <form id="planner" class="planner">
-      <label for="ingredients">现有食材</label>
-      <textarea id="ingredients" rows="3" placeholder="例如：鸡蛋、番茄、土豆。用逗号、顿号或空格分开。"></textarea>
-      <div class="cuisine" role="group" aria-label="菜系">
-        <button type="button" data-cuisine="all" class="is-active" aria-pressed="true">全部</button>
-        <button type="button" data-cuisine="chinese" aria-pressed="false">中国菜</button>
-        <button type="button" data-cuisine="western" aria-pressed="false">西餐</button>
+  <header>
+    <nav class="wrap" aria-label="主导航">
+      <span class="brand">
+        <svg viewBox="0 0 40 40" width="36" height="36" fill="currentColor" aria-hidden="true">
+          <path d="M2 18h36a18 18 0 0 1-36 0M12 36h16v2H12zM21 16Q19 3 36 2q-3 14-15 14"/>
+          <path fill="#e69a4c" d="M18 16Q7 16 5 5q13 0 13 11"/>
+        </svg>食材选菜
+      </span>
+      <a href="reference.html">普通菜谱</a>
+      <button id="open-guide">交换份表</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <time id="date"></time>
+        <h1>今日配餐</h1>
+        <p>只算选中的食材，同类食材平分交换份。</p>
       </div>
-      <button type="submit" class="primary">看看能做什么</button>
-    </form>
-
-    <section id="results" class="results" aria-live="polite"></section>
-
-    <footer class="foot">
-      <p>盐、油、生抽这类常备调料不用写。菜谱供家庭烹饪参考。</p>
-    </footer>
-  </div>
+      <img src="img/produce.svg" alt="" width="238" height="116">
+    </div>
+    <p id="warning" role="alert" hidden></p>
+    <div class="layout">
+      <div class="planner">
+        <section class="card" aria-label="选材配餐">
+          <div id="meals" role="group" aria-label="选择餐次">
+            <button aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v5M4 9l2 2M20 9l-2 2"/></svg>早餐
+            </button>
+            <button aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>午餐
+            </button>
+            <button aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>晚餐
+            </button>
+          </div>
+          <div class="row target"><p id="target"></p><a href="#today" class="jump">今日记录 ↓</a></div>
+          <div class="row">
+            <h2>这餐想吃什么？</h2>
+            <button id="clear" class="link">清空选择</button>
+          </div>
+          <div id="ingredients"></div>
+          <div class="options">
+            <label>推荐菜系
+              <select id="cuisine">
+                <option value="all">全部菜系</option>
+                <option value="chinese">中国菜</option>
+                <option value="western">西餐</option>
+              </select>
+            </label>
+            <label>另配主食
+              <select id="side"><option value="">暂不添加</option></select>
+            </label>
+          </div>
+          <small>菜内谷物和另配主食平分本餐谷薯份数。</small>
+        </section>
+        <section id="preview" class="card" aria-live="polite" aria-label="配餐预览"></section>
+      </div>
+      <aside id="today">
+        <section class="card ledger">
+          <div class="energy">
+            <div>
+              <h2>今日已记录</h2>
+              <div><strong id="total">0</strong> 千卡</div>
+              <p id="range"></p>
+            </div>
+            <div class="ring"><span id="percent"></span></div>
+          </div>
+          <div id="progress"></div>
+        </section>
+        <section class="card">
+          <h2>三餐记录</h2>
+          <div id="entries"></div>
+          <div class="row">
+            <h2>奶类与水果</h2>
+            <button class="link" id="reset-snack">清除加餐</button>
+          </div>
+          <select id="dairy" aria-label="选择奶类"></select>
+          <div class="row milk">
+            <small id="milk-label"></small>
+            <div class="stepper">
+              <button id="minus" aria-label="减少一次奶类">−</button>
+              <span id="milk-count"></span>
+              <button id="plus" aria-label="增加一次奶类">+</button>
+            </div>
+          </div>
+          <select id="fruit" aria-label="记录一份水果"><option value="">未记录水果</option></select>
+          <p id="snack-note"></p>
+        </section>
+      </aside>
+    </div>
+    <p role="status" id="notice"></p>
+    <footer>按生重或标注个数估算，每份约 90 千卡。此处为个人配餐方案，不是通用减重建议。记录只保存在当前浏览器。</footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="row"><h2 id="guide-title">食物交换份表</h2><button id="close-guide">关闭</button></div>
+    <p>以下每组列出的任一种食物，按标注量取用即为 1 份，约 90 千卡。按生重称量，成品或带壳食物以标注为准。</p>
+    <div id="guide-rows"></div>
+  </dialog>
   <script src="js/recipes.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/meal-planner.js"></script>
+  <script src="js/today.js"></script>
 </body>
 </html>

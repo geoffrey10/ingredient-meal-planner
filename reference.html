@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>普通菜谱 · 食材选菜</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <a class="eyebrow" href="index.html">← 返回今日配餐</a>
+      <h1>普通菜谱</h1>
+      <p class="lede">原版家常菜仅供查阅，没有按一人份换算，不计入今日热量。点开菜名查看做法。</p>
+    </header>
+    <form id="planner" class="planner">
+      <label for="ingredients">现有食材</label>
+      <textarea id="ingredients" rows="2" placeholder="例如：鸡蛋、番茄、土豆。留空查看全部。"></textarea>
+      <div class="cuisine" role="group" aria-label="菜系">
+        <button type="button" data-cuisine="all" class="is-active" aria-pressed="true">全部</button>
+        <button type="button" data-cuisine="chinese" aria-pressed="false">中国菜</button>
+        <button type="button" data-cuisine="western" aria-pressed="false">西餐</button>
+      </div>
+      <button type="submit" class="primary">看看能做什么</button>
+    </form>
+    <section id="results" class="results" aria-live="polite"></section>
+  </main>
+  <script src="js/recipes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
